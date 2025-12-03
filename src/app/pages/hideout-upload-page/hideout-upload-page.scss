@@ -1,0 +1,55 @@
+:host {
+  display: flex;
+  height: 100%;
+}
+
+main {
+  margin: auto;
+}
+
+.btn-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+
+  mat-slide-toggle {
+    white-space: nowrap;
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.poe-version-btn-toggle {
+  text-align: center;
+
+  p {
+    margin-bottom: 0.2rem;
+  }
+}
+
+// Overwrites default slide toggle appearance
+.mtx-btn-toggle ::ng-deep div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+::ng-deep {
+  // customizes the container of the current step
+  .mat-horizontal-stepper-content-current {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: #1b1b1b;
+  }
+}

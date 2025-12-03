@@ -1,0 +1,45 @@
+:host {
+  display: contents;
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+
+  mat-slide-toggle {
+    white-space: nowrap;
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.poe-version-btn-toggle {
+  text-align: center;
+
+  p {
+    margin-bottom: 0.2rem;
+  }
+}
+
+.map-autocomplete-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+// Makes mat-error font size consistent with the mat-form-field styling even when outside of it
+mat-error {
+  font-size: var(--mat-sys-body-small-size);
+}
+
+// Overwrites default slide toggle appearance
+.mtx-btn-toggle ::ng-deep div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}

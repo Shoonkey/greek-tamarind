@@ -1,0 +1,29 @@
+<p aria-hidden="true">{{ label() }}</p>
+<mat-chip-listbox [aria-label]="label()" multiple>
+  @if (mode() === 'single-group') {
+    @for (item of items(); track item.value) {
+      @let selected = value().includes(item.value);
+      <mat-chip-option
+        [selected]="selected"
+        (selectionChange)="handleSelection({ value: item.value, isSelected: selected })"
+      >
+        {{ item.label }}
+      </mat-chip-option>
+    }
+  } @else if (mode() === 'multiple-group') {
+    @for (group of groups(); track group.name) {
+      <div class="option-group">
+        <p class="title">{{ group.name }}</p>
+        @for (item of group.items; track item.value) {
+          @let selected = value().includes(item.value);
+          <mat-chip-option
+            [selected]="selected"
+            (selectionChange)="handleSelection({ value: item.value, isSelected: selected })"
+          >
+            {{ item.label }}
+          </mat-chip-option>
+        }
+      </div>
+    }
+  }
+</mat-chip-listbox>

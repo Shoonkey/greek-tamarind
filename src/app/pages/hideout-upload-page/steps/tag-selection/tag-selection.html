@@ -1,0 +1,10 @@
+@defer (when !loading()) {
+  <app-chip-list-select
+    mode="single-group"
+    label="Tags"
+    [items]="getTagsAsSelectOptions()"
+    [field]="formData.tagIds"
+  />
+} @placeholder {
+  <mat-spinner /> Loading...
+}

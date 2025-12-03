@@ -1,0 +1,15 @@
+label {
+  font-size: 1rem;
+  letter-spacing: 1.2px;
+}
+
+mat-chip-option:not(:first-child) {
+  margin-left: 0.25rem;
+}
+
+::ng-deep {
+  // overwrites chip options not to have an extra space on the sides
+  .mat-mdc-standard-chip .mdc-evolution-chip__graphic {
+    padding-inline: 0 !important;
+  }
+}

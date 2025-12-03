@@ -1,0 +1,38 @@
+<main>
+  <mat-stepper linear #stepper>
+    <mat-step>
+      <ng-template matStepLabel>Set basic info</ng-template>
+      <ng-template matStepContent>
+        <app-basic-hideout-data-step />
+      </ng-template>
+    </mat-step>
+    <mat-step>
+      <ng-template matStepLabel>Choose tags</ng-template>
+      <ng-template matStepContent>
+        <app-tag-selection-step />
+      </ng-template>
+    </mat-step>
+    <mat-step>
+      <form>
+        <ng-template matStepLabel>Upload .hideout file</ng-template>
+      </form>
+    </mat-step>
+    <mat-step>
+      <form>
+        <ng-template matStepLabel>Upload images</ng-template>
+      </form>
+    </mat-step>
+  </mat-stepper>
+  <div class="btn-controls">
+    <button matButton (click)="stepper.previous()" [disabled]="stepper.selectedIndex === 0">
+      Back
+    </button>
+    <button
+      matButton="filled"
+      (click)="validateCurrentStepAndMoveOn(stepper)"
+      [disabled]="stepper.selectedIndex === stepper.steps.length - 1"
+    >
+      Next
+    </button>
+  </div>
+</main>

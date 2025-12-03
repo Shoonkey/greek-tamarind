@@ -1,0 +1,78 @@
+<mat-form-field
+  class="name-input"
+  hintLabel="The title of the hideout"
+  [ariaInvalid]="formData.name().invalid()"
+>
+  <mat-label>Name</mat-label>
+  <input matInput [field]="formData.name" />
+  @let nameField = formData.name();
+  @let nameError = nameField.errors()[0];
+  @if (nameField.touched() && !nameField.valid()) {
+    <mat-error>{{ nameError.message }}</mat-error>
+  }
+</mat-form-field>
+<mat-form-field
+  class="description-input"
+  hintLabel="Some words describing your hideout in greater detail. Entirely optional."
+>
+  <mat-label>Description</mat-label>
+  <textarea
+    matInput
+    cdkTextareaAutosize
+    [cdkAutosizeMinRows]="3"
+    [cdkAutosizeMaxRows]="12"
+    [field]="formData.description"
+  ></textarea>
+</mat-form-field>
+<div class="row">
+  <div class="poe-version-btn-toggle">
+    <p aria-hidden="true">PoE version</p>
+    <mat-button-toggle-group aria-label="PoE version">
+      <mat-button-toggle value="1">1</mat-button-toggle>
+      <mat-button-toggle value="2">2</mat-button-toggle>
+    </mat-button-toggle-group>
+    @let versionField = formData.poeVersion();
+    @let versionError = versionField.errors()[0];
+    @if (versionField.touched() && !versionField.valid()) {
+      <mat-error>{{ versionError.message }}</mat-error>
+    }
+  </div>
+  <div class="mtx-toggle-container">
+    <mat-slide-toggle class="mtx-btn-toggle" [field]="formData.hasMTX"> Uses MTX </mat-slide-toggle>
+    @let mtxField = formData.hasMTX();
+    @let mtxError = mtxField.errors()[0];
+    @if (mtxField.touched() && !mtxField.valid()) {
+      <mat-error>{{ mtxError.message }}</mat-error>
+    }
+  </div>
+  @defer (when !loading()) {
+    <mat-form-field class="map-autocomplete" subscriptSizing="dynamic">
+      <mat-label>Hideout map</mat-label>
+      <input
+        matInput
+        [matAutocomplete]="auto"
+        name="hideoutMap"
+        required
+        [value]="mapName()"
+        (blur)="triggerMapIdValidation()"
+        (input)="updateMapName($event.target.value, 'map-substring')"
+        #hideoutMapInput="matInput"
+      />
+      <mat-autocomplete
+        #auto="matAutocomplete"
+        (optionSelected)="updateMapName($event.option.value, 'map-id')"
+      >
+        @for (option of filteredMaps(); track option.id) {
+          <mat-option [value]="option.id">{{ option.name }}</mat-option>
+        }
+      </mat-autocomplete>
+      @let mapField = formData.mapId();
+      @let mapError = mapField.errors()[0];
+      @if (mapField.touched() && !mapField.valid()) {
+        <mat-error>{{ mapError.message }}</mat-error>
+      }
+    </mat-form-field>
+  } @placeholder (minimum 200ms) {
+    <div class="map-autocomplete-loading"><mat-spinner [diameter]="25" /> Loading...</div>
+  }
+</div>
